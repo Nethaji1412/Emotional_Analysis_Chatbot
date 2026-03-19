@@ -3,3 +3,4 @@ spacy
 scikit-learn
 numpy
 matplotlib
+REGEX
