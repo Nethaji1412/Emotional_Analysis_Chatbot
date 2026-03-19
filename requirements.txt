@@ -1,0 +1,6 @@
+streamlit
+spacy
+scikit-learn
+numpy
+matplotlib
+en_core_web_sm
