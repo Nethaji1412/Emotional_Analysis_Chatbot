@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { text-align:center; }
+.bubble {
+    width: 60px;
+    height: 60px;
+    background: skyblue;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+ <style>
+  h2 {
+    color: white;
+  }
+</style>
+<h2>😌 Pop the bubbles to release stress!</h2>
+
+<script>
+function createBubble() {
+    let b = document.createElement("div");
+    b.className = "bubble";
+
+    b.style.left = Math.random() * window.innerWidth + "px";
+    b.style.top = Math.random() * window.innerHeight + "px";
+
+    b.onclick = () => b.remove();
+
+    document.body.appendChild(b);
+}
+
+setInterval(createBubble, 800);
+</script>
+
+</body>
+</html>

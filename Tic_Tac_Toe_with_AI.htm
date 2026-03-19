@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe AI</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        #status {
+            font-size: 20px;
+            margin: 10px;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 5px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border: 2px solid #333;
+            font-size: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .cell:hover {
+            background: #ddd;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Tic Tac Toe 🤖</h1>
+<div id="status">Your Turn (X)</div>
+
+<div class="board">
+    <div class="cell" onclick="playerMove(0)"></div>
+    <div class="cell" onclick="playerMove(1)"></div>
+    <div class="cell" onclick="playerMove(2)"></div>
+    <div class="cell" onclick="playerMove(3)"></div>
+    <div class="cell" onclick="playerMove(4)"></div>
+    <div class="cell" onclick="playerMove(5)"></div>
+    <div class="cell" onclick="playerMove(6)"></div>
+    <div class="cell" onclick="playerMove(7)"></div>
+    <div class="cell" onclick="playerMove(8)"></div>
+</div>
+
+<button onclick="resetGame()">Restart</button>
+
+<script>
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let gameActive = true;
+
+    const statusText = document.getElementById("status");
+
+    const winPatterns = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    function playerMove(index) {
+        if (board[index] !== "" || !gameActive) return;
+
+        board[index] = "X";
+        updateBoard();
+
+        if (checkWinner("X")) {
+            statusText.innerText = "🎉 You Win!";
+            gameActive = false;
+            return;
+        }
+
+        if (isDraw()) {
+            statusText.innerText = "🤝 Draw!";
+            gameActive = false;
+            return;
+        }
+
+        statusText.innerText = "Computer Thinking...";
+        setTimeout(computerMove, 500);
+    }
+
+    function computerMove() {
+        let emptyCells = board
+            .map((val, idx) => val === "" ? idx : null)
+            .filter(v => v !== null);
+
+        let move = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+        board[move] = "O";
+
+        updateBoard();
+
+        if (checkWinner("O")) {
+            statusText.innerText = "💻 Computer Wins!";
+            gameActive = false;
+            return;
+        }
+
+        if (isDraw()) {
+            statusText.innerText = "🤝 Draw!";
+            gameActive = false;
+            return;
+        }
+
+        statusText.innerText = "Your Turn (X)";
+    }
+
+    function updateBoard() {
+        document.querySelectorAll(".cell").forEach((cell, i) => {
+            cell.innerText = board[i];
+        });
+    }
+
+    function checkWinner(player) {
+        return winPatterns.some(pattern =>
+            pattern.every(i => board[i] === player)
+        );
+    }
+
+    function isDraw() {
+        return board.every(cell => cell !== "");
+    }
+
+    function resetGame() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        gameActive = true;
+        statusText.innerText = "Your Turn (X)";
+        updateBoard();
+    }
+</script>
+
+</body>
+</html>

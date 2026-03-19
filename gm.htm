@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center;">
+
+<style>
+  h2 {
+    color: white;
+  }
+</style>
+
+<h2>😄 Catch the smile!</h2>
+
+<div id="smile" style="
+font-size:40px;
+position:absolute;
+cursor:pointer;">😄</div>
+
+<style>
+  #score {
+    color: white;
+  }
+</style>
+
+<p id="score">Score: 0</p>
+
+<script>
+let score = 0;
+
+function move() {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * window.innerHeight;
+    let smile = document.getElementById("smile");
+
+    smile.style.left = x + "px";
+    smile.style.top = y + "px";
+}
+
+document.getElementById("smile").onclick = function() {
+    score++;
+    document.getElementById("score").innerHTML = "Score: " + score;
+    move();
+};
+
+move();
+</script>
+
+</body>
+</html>

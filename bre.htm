@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Breathing Exercise</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0f172a;
+        color: white;
+        font-family: Arial, sans-serif;
+        flex-direction: column;
+    }
+
+    h1 {
+        margin-bottom: 60px;
+    }
+
+    .circle {
+        width: 150px;
+        height: 150px;
+        background: #38bdf8;
+        border-radius: 50%;
+        transition: transform 2s ease-in-out;
+    }
+
+    .grow {
+        transform: scale(1.5);
+    }
+
+    .shrink {
+        transform: scale(1);
+    }
+
+    .text {
+        margin-top: 60px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background: #22c55e;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #16a34a;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Breathing Exercise</h1>
+
+<div class="circle" id="circle"></div>
+<div class="text" id="text">Click Start</div>
+
+<button onclick="startBreathing()">Start</button>
+
+<script>
+    const circle = document.getElementById("circle");
+    const text = document.getElementById("text");
+
+    let totalDuration = 60000; // 1 minute session
+    let cycleTime = 6000; // 4s inhale, 2s hold, 4s exhale
+
+    function startBreathing() {
+        let startTime = Date.now();
+
+        function cycle() {
+            let elapsed = Date.now() - startTime;
+            if (elapsed >= totalDuration) {
+                text.innerText = "Done!";
+                return;
+            }
+
+            // Inhale
+            text.innerText = "Inhale...";
+            circle.classList.add("grow");
+            circle.classList.remove("shrink");
+
+            setTimeout(() => {
+                // Hold
+                text.innerText = "Hold...";
+            }, 4000);
+
+            setTimeout(() => {
+                // Exhale
+                text.innerText = "Exhale...";
+                circle.classList.remove("grow");
+                circle.classList.add("shrink");
+            }, 4000);
+
+            setTimeout(cycle, cycleTime);
+        }
+
+        cycle();
+    }
+</script>
+
+</body>
+</html>
